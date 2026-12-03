@@ -1,0 +1,92 @@
+{
+  "document": "Privacy Policy",
+  "version": "1.0",
+  "last_updated": "2026-12-02",
+  "support_email": "jobook.support@gmail.com",
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "1. Introduction",
+      "description": "Welcome to Jobook (\"we,\" \"our,\" or \"us\"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application and/or website (collectively, the \"Platform\"). By accessing or using Jobook, you agree to the collection and use of information in accordance with this policy.",
+      "points": []
+    },
+    {
+      "id": "information_we_collect",
+      "title": "2. Information We Collect",
+      "description": "We collect information that you voluntarily provide to us when you register on the Platform, create or renew a listing, purchase contact views, or contact our support team.",
+      "points": [
+        "Personal Information: Name, phone number, email address, and profile details.",
+        "Personal Information: Location data (city, area, or GPS location to show relevant local listings).",
+        "Personal Information: Business or service details (for Service Providers creating listings).",
+        "Personal Information (Support & Feedback): Any details, queries, suggestions, or improvement requests you submit through the in-app Helpline Form (available in your Profile section) or via email.",
+        "Payment Information: When you pay to \"View Contact,\" \"Quick View Contact,\" post additional listings beyond the 3 free listings, or renew expired listings, payments are processed through our third-party payment gateway ([Insert Payment Gateway Name, e.g., Razorpay / Stripe / Google Play Billing]).",
+        "Payment Information: We do NOT store your credit/debit card numbers, UPI PINs, or bank account passwords on our servers. We only retain transaction IDs and payment statuses for record-keeping.",
+        "Automatically Collected Information: Device information (model, operating system, unique device identifiers).",
+        "Automatically Collected Information: Log data (IP address, app usage, crash reports, and access times)."
+      ]
+    },
+    {
+      "id": "how_we_use_your_information",
+      "title": "3. How We Use Your Information",
+      "description": "We use the collected information to:",
+      "points": [
+        "Create and manage your user account.",
+        "Display Service Provider listings and contact details to Customers who unlock them.",
+        "Process payments for paid features (View Contact, Quick View Contact, paid listings, and listing renewals).",
+        "Notify you about listing expirations (2-month validity) and renewal options.",
+        "Respond to your support requests, suggestions, and feedback submitted via the Helpline Form or email.",
+        "Prevent fraud, spam, and unauthorized use of the Platform.",
+        "Send important service updates and transaction receipts.",
+        "Improve our Platform's features, performance, and user experience."
+      ]
+    },
+    {
+      "id": "sharing_of_your_information",
+      "title": "4. Sharing of Your Information",
+      "description": "We share your information only under the following circumstances:",
+      "points": [
+        "Between Users: If you are a Service Provider, your listing details (and contact information, once unlocked by a Customer) will be visible to other users on the Platform.",
+        "Service Providers & Payment Gateways: We share necessary data with trusted third-party providers (such as cloud hosting, analytics, and payment processors) strictly to operate the Platform.",
+        "Legal Requirements: We may disclose your information if required to do so by law or in response to valid requests by public authorities.",
+        "We do NOT sell your personal data to third-party advertisers."
+      ]
+    },
+    {
+      "id": "data_security",
+      "title": "5. Data Security",
+      "description": "We implement appropriate technical and organizational security measures to protect your personal information. However, please remember that no method of transmission over the internet or electronic storage is 100% secure.",
+      "points": []
+    },
+    {
+      "id": "data_retention_and_your_rights",
+      "title": "6. Data Retention and Your Rights",
+      "description": "We retain your personal information only for as long as necessary to provide our services and comply with legal obligations. You have the right to:",
+      "points": [
+        "Access, update, or correct your personal information through your account settings.",
+        "Request the deletion of your account and personal data by contacting us via the in-app Helpline Form (in Profile) or at jobook.support@gmail.com."
+      ]
+    },
+    {
+      "id": "childrens_privacy",
+      "title": "7. Children's Privacy",
+      "description": "Jobook is not intended for use by individuals under the age of 18. We do not knowingly collect personal information from children under 18.",
+      "points": []
+    },
+    {
+      "id": "changes_to_this_privacy_policy",
+      "title": "8. Changes to This Privacy Policy",
+      "description": "We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated \"Last Updated\" date.",
+      "points": []
+    },
+    {
+      "id": "contact_us_grievance_officer",
+      "title": "9. Contact Us / Grievance Officer",
+      "description": "If you have any questions about this Privacy Policy, need support, or wish to share suggestions and improvements, please contact us through:",
+      "points": [
+        "Company Name: Jobook",
+        "In-App Support: Helpline Form (available in the Profile section of the Jobook app)",
+        "Email (Support, Suggestions & Improvements): jobook.support@gmail.com"
+      ]
+    }
+  ]
+}

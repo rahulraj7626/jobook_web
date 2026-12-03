@@ -19,7 +19,7 @@
         "Personal Information: Location data (city, area, or GPS location to show relevant local listings).",
         "Personal Information: Business or service details (for Service Providers creating listings).",
         "Personal Information (Support & Feedback): Any details, queries, suggestions, or improvement requests you submit through the in-app Helpline Form (available in your Profile section) or via email.",
-        "Payment Information: When you pay to \"View Contact,\" \"Quick View Contact,\" post additional listings beyond the 3 free listings, or renew expired listings, payments are processed through our third-party payment gateway ([Insert Payment Gateway Name, e.g., Razorpay / Stripe / Google Play Billing]).",
+        "Payment Information: When you pay to \"View Contact,\" \"Quick View Contact,\" post additional listings beyond the 3 free listings, or renew expired listings, payments are processed through our third-party payment gateways (Razorpay and Google Play Billing).",
         "Payment Information: We do NOT store your credit/debit card numbers, UPI PINs, or bank account passwords on our servers. We only retain transaction IDs and payment statuses for record-keeping.",
         "Automatically Collected Information: Device information (model, operating system, unique device identifiers).",
         "Automatically Collected Information: Log data (IP address, app usage, crash reports, and access times)."

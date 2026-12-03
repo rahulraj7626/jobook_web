@@ -1,30 +1,115 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:jobook_web/main.dart';
+import 'package:jobook_web/app.dart';
+import 'package:jobook_web/core/constants/app_strings.dart';
+import 'package:jobook_web/core/constants/route_constants.dart';
+import 'package:jobook_web/core/di/injection.dart';
+import 'package:jobook_web/core/router/app_router.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  setUp(() async {
+    rootBundle.clear();
+    await getIt.reset();
+    configureDependencies();
   });
+
+  tearDown(() async {
+    rootBundle.clear();
+    await getIt.reset();
+  });
+
+  testWidgets(
+    'renders home page and navigates to /privacy and /terms on desktop',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(const JobookApp());
+      await tester.pumpAndSettle();
+
+      expect(find.text(AppStrings.comingSoonBadge), findsOneWidget);
+      expect(find.text(AppStrings.comingSoonHeadline), findsOneWidget);
+      expect(find.text(AppStrings.privacyPolicyLabel), findsOneWidget);
+      expect(find.text(AppStrings.termsAndConditionsLabel), findsOneWidget);
+      expect(find.text(AppStrings.contactSupport), findsOneWidget);
+
+      // Navigate to Privacy Policy
+      await tester.ensureVisible(find.text(AppStrings.privacyPolicyLabel));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppStrings.privacyPolicyLabel));
+      await tester.pumpAndSettle();
+
+      final router = getIt<AppRouter>();
+      expect(router.currentPath, RouteConstants.privacyPath);
+      expect(find.text('1. Introduction'), findsOneWidget);
+      expect(
+        find.textContaining('Razorpay and Google Play Billing'),
+        findsOneWidget,
+      );
+
+      // Return to Home
+      await tester.tap(find.text(AppStrings.backToHome));
+      await tester.pumpAndSettle();
+      expect(router.currentPath, RouteConstants.homePath);
+
+      // Navigate to Terms and Conditions
+      await tester.tap(find.text(AppStrings.termsAndConditionsLabel));
+      await tester.pumpAndSettle();
+      expect(router.currentPath, RouteConstants.termsPath);
+      expect(find.text('1. Acceptance of Terms'), findsOneWidget);
+      expect(find.text('16. Contact Us & Support'), findsOneWidget);
+    },
+  );
+
+  testWidgets('renders home page cleanly on mobile viewport without overflow', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(375, 667);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(const JobookApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.comingSoonBadge), findsOneWidget);
+    expect(find.text(AppStrings.privacyPolicyLabel), findsOneWidget);
+    expect(find.text(AppStrings.termsAndConditionsLabel), findsOneWidget);
+
+    await tester.ensureVisible(find.text(AppStrings.privacyPolicyLabel));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.privacyPolicyLabel));
+    await tester.pumpAndSettle();
+    expect(find.text('1. Introduction'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'supports direct deep linking for /privacy, /terms, and fallback',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await tester.pumpWidget(const JobookApp());
+      await tester.pumpAndSettle();
+
+      final router = getIt<AppRouter>();
+
+      await router.navigatePath(RouteConstants.privacyPath);
+      await tester.pumpAndSettle();
+      expect(router.currentPath, RouteConstants.privacyPath);
+      expect(find.text('Privacy Policy'), findsWidgets);
+
+      await router.navigatePath(RouteConstants.termsPath);
+      await tester.pumpAndSettle();
+      expect(router.currentPath, RouteConstants.termsPath);
+      expect(find.text('Terms and Conditions'), findsWidgets);
+
+      await router.navigatePath('/unknown-route');
+      await tester.pumpAndSettle();
+      expect(router.currentPath, RouteConstants.homePath);
+      expect(find.text(AppStrings.comingSoonBadge), findsOneWidget);
+    },
+  );
 }

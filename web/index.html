@@ -1,46 +1,175 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jobook — Discover and connect with local service providers. Coming soon.">
+  <meta name="theme-color" content="#236AE3">
+  <link rel="canonical" href="https://www.jobook.online/">
 
-  <!-- iOS meta tags & icons -->
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jobook">
+  <meta property="og:title" content="Jobook — Coming Soon">
+  <meta property="og:description" content="Discover and connect with trusted local service providers. Launching soon.">
+  <meta property="og:url" content="https://www.jobook.online/">
+  <meta property="og:image" content="https://www.jobook.online/icons/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jobook — Coming Soon">
+  <meta name="twitter:description" content="Discover and connect with trusted local service providers. Launching soon.">
+  <meta name="twitter:image" content="https://www.jobook.online/icons/og-image.png">
+
+  <!-- iOS & PWA meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="jobook_web">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Jobook">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/Icon-192.png">
 
-  <title>jobook_web</title>
+  <title>Jobook — Coming Soon</title>
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #2040B7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    #jobook-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, #236AE3 0%, #2040B7 55%, #1D1994 100%);
+      transition: opacity 0.35s ease-out, visibility 0.35s ease-out;
+    }
+
+    #jobook-splash.splash-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 24px;
+      animation: splashFadeIn 0.45s ease-out both;
+    }
+
+    .splash-icon-wrap {
+      width: 108px;
+      height: 108px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 44px rgba(10, 20, 70, 0.32);
+    }
+
+    .splash-icon {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+    }
+
+    .splash-banner {
+      width: 196px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .splash-loader {
+      width: 140px;
+      height: 4px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .splash-loader::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 48%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FDE002, #FF7A00);
+      animation: splashProgress 1.15s ease-in-out infinite;
+    }
+
+    @keyframes splashFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes splashProgress {
+      0% {
+        transform: translateX(-110%);
+      }
+      100% {
+        transform: translateX(220%);
+      }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div id="jobook-splash" aria-label="Loading Jobook">
+    <div class="splash-card">
+      <div class="splash-icon-wrap">
+        <img class="splash-icon" src="icons/splash-icon.png" alt="Jobook icon">
+      </div>
+      <img class="splash-banner" src="icons/splash-banner.png" alt="Jobook">
+      <div class="splash-loader" role="progressbar" aria-label="Loading"></div>
+    </div>
+  </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <script>
+    (function () {
+      var splash = document.getElementById('jobook-splash');
+      function hideSplash() {
+        if (!splash || splash.classList.contains('splash-hidden')) return;
+        splash.classList.add('splash-hidden');
+        setTimeout(function () {
+          if (splash && splash.parentNode) {
+            splash.parentNode.removeChild(splash);
+          }
+        }, 400);
+      }
+
+      window.addEventListener('flutter-first-frame', hideSplash, { once: true });
+      // Safety fallback in case the event fires before listener attachment or is delayed
+      setTimeout(hideSplash, 8000);
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

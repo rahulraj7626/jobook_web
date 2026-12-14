@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobook_web/core/constants/app_strings.dart';
+import 'package:jobook_web/features/legal/domain/entities/legal_document_entity.dart';
 import 'package:jobook_web/features/legal/domain/entities/legal_document_type.dart';
+import 'package:jobook_web/features/legal/domain/entities/legal_section_entity.dart';
 import 'package:jobook_web/features/legal/presentation/bloc/legal_bloc.dart';
 import 'package:jobook_web/features/legal/presentation/bloc/legal_event.dart';
 import 'package:jobook_web/features/legal/presentation/bloc/legal_state.dart';
@@ -81,4 +83,43 @@ void main() {
       ),
     ).called(1);
   });
+
+  testWidgets(
+    'renders Why Jobook header, vision, mission, and sections cleanly',
+    (tester) async {
+      const whyJobookDoc = LegalDocumentEntity(
+        document: 'Why Jobook?',
+        caption: 'Where Skills Meet Opportunity',
+        vision: 'Empower every skilled worker.',
+        mission: 'Connect skills with opportunity.',
+        sections: [
+          LegalSectionEntity(
+            id: 'quick',
+            title: '1. Quick and Simple Service',
+            description: 'Fast search tools.',
+            points: ['Direct search'],
+          ),
+        ],
+      );
+
+      when(() => mockBloc.state).thenReturn(
+        const LegalState(
+          status: LegalStatus.loaded,
+          documentType: LegalDocumentType.whyJobook,
+          document: whyJobookDoc,
+        ),
+      );
+
+      await tester.pumpWidget(buildTestable(LegalDocumentType.whyJobook));
+
+      expect(find.text('Why Jobook?'), findsWidgets);
+      expect(find.text('Where Skills Meet Opportunity'), findsOneWidget);
+      expect(find.text(AppStrings.ourVisionTitle), findsOneWidget);
+      expect(find.text('Empower every skilled worker.'), findsOneWidget);
+      expect(find.text(AppStrings.ourMissionTitle), findsOneWidget);
+      expect(find.text('Connect skills with opportunity.'), findsOneWidget);
+      expect(find.text('1. Quick and Simple Service'), findsOneWidget);
+      expect(find.textContaining(AppStrings.versionPrefix), findsNothing);
+    },
+  );
 }

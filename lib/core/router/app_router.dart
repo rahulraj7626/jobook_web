@@ -21,6 +21,11 @@ class AppRouter extends RootStackRouter {
       path: RouteConstants.homePath,
       initial: true,
     ),
+    AutoRoute(page: WhyJobookRoute.page, path: RouteConstants.whyJobookPath),
+    RedirectRoute(
+      path: RouteConstants.whyJobookLegacyPath,
+      redirectTo: RouteConstants.whyJobookPath,
+    ),
     AutoRoute(page: PrivacyPolicyRoute.page, path: RouteConstants.privacyPath),
     AutoRoute(page: TermsConditionsRoute.page, path: RouteConstants.termsPath),
     RedirectRoute(

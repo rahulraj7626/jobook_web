@@ -33,5 +33,4 @@ abstract final class AppColors {
 
   // Shadows
   static const Color shadowSoft = Color(0x140F172A);
-  static const Color shadowBrand = Color(0x281D1994);
 }

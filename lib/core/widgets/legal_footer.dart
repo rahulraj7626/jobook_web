@@ -42,6 +42,14 @@ class LegalFooter extends StatelessWidget {
               children: [
                 TextButton(
                   onPressed: () =>
+                      context.router.navigate(const WhyJobookRoute()),
+                  child: const Text(
+                    AppStrings.whyJobookTitle,
+                    style: AppTextStyles.linkText,
+                  ),
+                ),
+                TextButton(
+                  onPressed: () =>
                       context.router.navigate(const PrivacyPolicyRoute()),
                   child: const Text(
                     AppStrings.privacyPolicyLabel,

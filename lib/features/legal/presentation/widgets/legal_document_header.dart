@@ -10,8 +10,8 @@ import 'package:jobook_web/core/constants/app_text_styles.dart';
 import 'package:jobook_web/features/legal/domain/entities/legal_document_entity.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-/// Header card summarizing legal document title, version, last updated date,
-/// and support contact email.
+/// Header card summarizing document title, optional caption, and legal
+/// metadata chips (version, last updated date, support contact email).
 class LegalDocumentHeader extends StatelessWidget {
   const LegalDocumentHeader({required this.document, super.key});
 
@@ -26,6 +26,32 @@ class LegalDocumentHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final isCompact =
         MediaQuery.sizeOf(context).width < AppConstants.mobileBreakpoint;
+    final caption = document.caption;
+    final version = document.version;
+    final lastUpdated = document.lastUpdated;
+    final supportEmail = document.supportEmail;
+
+    final metaChips = <Widget>[
+      if (version != null && version.isNotEmpty)
+        _MetaChip(
+          icon: AppIcons.verified,
+          label: '${AppStrings.versionPrefix}$version',
+        ),
+      if (lastUpdated != null && lastUpdated.isNotEmpty)
+        _MetaChip(
+          icon: AppIcons.schedule,
+          label: '${AppStrings.lastUpdatedPrefix}$lastUpdated',
+        ),
+      if (supportEmail != null && supportEmail.isNotEmpty)
+        InkWell(
+          onTap: () => _launchEmail(supportEmail),
+          borderRadius: AppRadius.badgeBorderRadius,
+          child: _MetaChip(
+            icon: AppIcons.email,
+            label: '${AppStrings.supportLabel}$supportEmail',
+          ),
+        ),
+    ];
 
     return Container(
       width: double.infinity,
@@ -54,29 +80,18 @@ class LegalDocumentHeader extends StatelessWidget {
                 ? AppTextStyles.displayTitleMobile
                 : AppTextStyles.pageTitle,
           ),
-          const SizedBox(height: AppSpacing.md),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              _MetaChip(
-                icon: AppIcons.verified,
-                label: '${AppStrings.versionPrefix}${document.version}',
-              ),
-              _MetaChip(
-                icon: AppIcons.schedule,
-                label: '${AppStrings.lastUpdatedPrefix}${document.lastUpdated}',
-              ),
-              InkWell(
-                onTap: () => _launchEmail(document.supportEmail),
-                borderRadius: AppRadius.badgeBorderRadius,
-                child: _MetaChip(
-                  icon: AppIcons.email,
-                  label: '${AppStrings.supportLabel}${document.supportEmail}',
-                ),
-              ),
-            ],
-          ),
+          if (caption != null && caption.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(caption, style: AppTextStyles.bodyLarge),
+          ],
+          if (metaChips.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.md),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: metaChips,
+            ),
+          ],
         ],
       ),
     );

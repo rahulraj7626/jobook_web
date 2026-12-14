@@ -21,6 +21,7 @@ class LegalLocalDataSourceImpl implements LegalLocalDataSource {
   static const Map<LegalDocumentType, String> _assetPaths = {
     LegalDocumentType.privacyPolicy: AppAssets.privacyPolicyJson,
     LegalDocumentType.termsAndConditions: AppAssets.termsAndConditionsJson,
+    LegalDocumentType.whyJobook: AppAssets.whyJobookJson,
   };
 
   @override

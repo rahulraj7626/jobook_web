@@ -11,15 +11,17 @@ import 'package:jobook_web/core/constants/app_text_styles.dart';
 import 'package:jobook_web/features/home/presentation/widgets/coming_soon_badge.dart';
 import 'package:jobook_web/features/home/presentation/widgets/home_action_button.dart';
 
-/// Main centered landing card displaying the Jobook logo, Coming Soon notice,
-/// and navigation options to Privacy Policy and Terms & Conditions.
+/// Main centered landing card displaying the Jobook banner logo, Coming Soon
+/// notice, and navigation options for Why Jobook, Privacy Policy, and Terms.
 class HomeHeroCard extends StatelessWidget {
   const HomeHeroCard({
+    required this.onWhyJobookTap,
     required this.onPrivacyTap,
     required this.onTermsTap,
     super.key,
   });
 
+  final VoidCallback onWhyJobookTap;
   final VoidCallback onPrivacyTap;
   final VoidCallback onTermsTap;
 
@@ -48,38 +50,6 @@ class HomeHeroCard extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: AppSizes.brandIconBadge,
-            height: AppSizes.brandIconBadge,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadius.lg),
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  AppColors.brandBlueLight,
-                  AppColors.brandBlueMid,
-                  AppColors.brandBlueDeep,
-                ],
-              ),
-              boxShadow: const [
-                BoxShadow(
-                  color: AppColors.shadowBrand,
-                  blurRadius: AppSpacing.lg,
-                  offset: Offset(0, AppSpacing.xs),
-                ),
-              ],
-            ),
-            padding: const EdgeInsets.all(AppSpacing.sm),
-            child: Image.asset(
-              AppAssets.appIconNoBg,
-              width: AppSizes.brandIconInner,
-              height: AppSizes.brandIconInner,
-              fit: BoxFit.contain,
-              semanticLabel: AppStrings.jobookIconAlt,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
           Image.asset(
             AppAssets.bannerLogoBlue,
             width: isCompact
@@ -107,6 +77,13 @@ class HomeHeroCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.xl),
           const Divider(),
           const SizedBox(height: AppSpacing.xl),
+          HomeActionButton(
+            icon: AppIcons.whyJobook,
+            title: AppStrings.whyJobookTitle,
+            subtitle: AppStrings.whyJobookSubtitle,
+            onTap: onWhyJobookTap,
+          ),
+          const SizedBox(height: AppSpacing.md),
           if (isCompact)
             Column(
               children: [

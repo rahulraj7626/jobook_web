@@ -4,14 +4,17 @@ import 'package:jobook_web/features/legal/domain/entities/legal_document_entity.
 
 part 'legal_document_model.g.dart';
 
-/// Data transfer model representing a legal document parsed from local JSON.
+/// Data transfer model representing a document parsed from local JSON.
 @JsonSerializable(explicitToJson: true)
 class LegalDocumentModel {
   const LegalDocumentModel({
     required this.document,
-    required this.version,
-    required this.lastUpdated,
-    required this.supportEmail,
+    this.caption,
+    this.vision,
+    this.mission,
+    this.version,
+    this.lastUpdated,
+    this.supportEmail,
     this.sections = const <LegalSectionModel>[],
   });
 
@@ -19,13 +22,16 @@ class LegalDocumentModel {
       _$LegalDocumentModelFromJson(json);
 
   final String document;
-  final String version;
+  final String? caption;
+  final String? vision;
+  final String? mission;
+  final String? version;
 
   @JsonKey(name: 'last_updated')
-  final String lastUpdated;
+  final String? lastUpdated;
 
   @JsonKey(name: 'support_email')
-  final String supportEmail;
+  final String? supportEmail;
 
   final List<LegalSectionModel> sections;
 
@@ -34,6 +40,9 @@ class LegalDocumentModel {
   LegalDocumentEntity toEntity() {
     return LegalDocumentEntity(
       document: document,
+      caption: caption,
+      vision: vision,
+      mission: mission,
       version: version,
       lastUpdated: lastUpdated,
       supportEmail: supportEmail,

@@ -1,0 +1,104 @@
+{
+  "document": "Why Jobook?",
+  "caption": "Where Skills Meet Opportunity",
+  "vision": "To make Jobook India's most popular platform, where everyone can showcase their skills, discover opportunities, work independently, earn what they truly deserve, and work with dignity and respect.",
+  "mission": "To connect every skill with the right opportunity, make services easily accessible to everyone, and create a future that promotes work freedom, fair earnings, equal opportunities, and dignity of labour for all.",
+  "sections": [
+    {
+      "id": "quick_and_simple_service",
+      "title": "1. Quick and Simple Service",
+      "description": "Finding or offering a service should not be a headache. Jobook respects and saves everyone's time.",
+      "points": [
+        "Uses smart, direct search tools so customers can open the app and find help right away.",
+        "Service providers can post their work quickly without getting confused by complex categories or subcategories—just list your skills and start."
+      ]
+    },
+    {
+      "id": "fighting_unemployment",
+      "title": "2. Fighting Unemployment",
+      "description": "Many skilled and educated people—including mechanics, IT professionals, engineers, architects, artists, and home-care workers—struggle to find steady work.",
+      "points": [
+        "Connects the right skilled person with the right customer at a fair price based on their real skills and experience.",
+        "While India's overall unemployment rate was 4.9% in October 2026 (with urban unemployment at 6.7%), unemployment among educated workers is 6.5%, and youth unemployment (ages 15–29) remains high at 13%–17%."
+      ]
+    },
+    {
+      "id": "fair_pay_for_underpaid_workers",
+      "title": "3. Fair Pay for Underpaid Skilled Workers",
+      "description": "Millions of talented workers in India are paid far less than what their skills and experience deserve.",
+      "points": [
+        "Lets workers set their own fair rates and discuss pricing directly with customers, helping them earn what they are truly worth.",
+        "Nearly 87% to 90% of India's workforce is in the informal sector, earning 2 to 3 times less than formal employees doing similar work (e.g., median informal tech pay is ₹15,000/month compared to ₹42,000/month in formal jobs).",
+        "Even the average monthly salaried wage in India is only around ₹22,699."
+      ]
+    },
+    {
+      "id": "minimal_service_charges",
+      "title": "4. Minimal Service Charges — Keep 100% of Your Earnings",
+      "description": "Middlemen, agents, and big platforms often take heavy commissions from workers' hard-earned money.",
+      "points": [
+        "Starts free (under standard terms) so users can explore how the app works without risk.",
+        "Charges only a very small fee later for posting or renewing a listing.",
+        "Zero commission on your work—workers receive 100% of their payment directly from customers."
+      ]
+    },
+    {
+      "id": "freedom_to_work",
+      "title": "5. Freedom to Work and Follow Your Passion",
+      "description": "Today's generation does not always want rigid full-time office jobs. Many people want the freedom to work on their own terms and earn from their passion.",
+      "points": [
+        "Opens up wide opportunities where users can choose their work, talk directly with clients, and charge fairly.",
+        "India's independent and gig workforce is growing rapidly and is projected to reach 23.5 million workers by 2029–30, with the potential to create 90 million jobs by 2050."
+      ]
+    },
+    {
+      "id": "work_life_balance",
+      "title": "6. Less Stress and Better Work-Life Balance",
+      "description": "Jobook puts workers in control with full personal freedom—no workplace bullying and no forced overtime.",
+      "points": [
+        "Customers can contact you only with your permission, and there are no strict rules forcing you to work.",
+        "You choose when and where to work on your own schedule.",
+        "Indian workers average 45.7 hours per week, and 59% of employees show signs of workplace burnout—one of the highest rates in the world.",
+        "Poor work-life balance is the top reason 37% of women and 28% of men want to quit their jobs."
+      ]
+    },
+    {
+      "id": "empowering_women_and_transgender_earners",
+      "title": "7. Empowering Women, Transgender People, and Independent Earners",
+      "description": "Jobook offers a safe, respectful, and flexible way for women and transgender individuals to earn independently without rigid office hours or unsafe work environments.",
+      "points": [
+        "Supports independent earning in home services, tailoring, tutoring, beauty, freelancing, and more with no forced commitment.",
+        "Every worker's time, safety, and skills are respected.",
+        "Only 34.7% of women in India participate in the labour force, and women make up just 28% of app-based gig workers.",
+        "For transgender people in India, only 6% hold formal jobs, 80% face job rejection despite being qualified, and just 1% earn over ₹25,000 per month."
+      ]
+    },
+    {
+      "id": "all_in_one_dignity_of_labor",
+      "title": "8. All-in-One Platform Built on Dignity of Labor",
+      "description": "Jobook is one place for every kind of skill, where every worker and every job receives equal respect and priority.",
+      "points": [
+        "Post high-level technical services, daily household tasks, item rentals, or products as a service without restrictions.",
+        "Built on equal opportunity and Dignity of Labor for all skill levels."
+      ]
+    },
+    {
+      "id": "society_and_national_growth",
+      "title": "9. Contributing to Society and National Growth",
+      "description": "Jobook's goal is to reach every corner of India—not just big cities, but small towns and villages too.",
+      "points": [
+        "Helps people at all levels find independent work and earn better incomes, strengthening families, uplifting communities, and supporting national economic growth.",
+        "India has a massive workforce of over 57.9 crore people, including more than 15.2 crore jobs in small, unincorporated businesses.",
+        "Giving rural and small-town workers digital access to customers directly boosts local economies."
+      ]
+    },
+    {
+      "id": "proudly_made_in_india",
+      "title": "10. Proudly Made in India",
+      "description": "Jobook is built in India, for India—turning local talent into lasting opportunity across the entire nation.",
+      "points": [
+        "Designed around the real needs, diversity, and everyday challenges of Indian workers and customers."
+      ]
+    }
+  ]
+}

@@ -66,6 +66,23 @@ void main() {
       expect(model.sections.last.id, 'contact_us_and_support');
     });
 
+    test('parses real why jobook JSON asset cleanly', () async {
+      final dataSource = LegalLocalDataSourceImpl(rootBundle);
+
+      final model = await dataSource.getDocument(LegalDocumentType.whyJobook);
+
+      expect(model.document, 'Why Jobook?');
+      expect(model.caption, 'Where Skills Meet Opportunity');
+      expect(model.vision, isNotEmpty);
+      expect(model.mission, isNotEmpty);
+      expect(model.version, isNull);
+      expect(model.lastUpdated, isNull);
+      expect(model.supportEmail, isNull);
+      expect(model.sections.length, 10);
+      expect(model.sections.first.id, 'quick_and_simple_service');
+      expect(model.sections.last.id, 'proudly_made_in_india');
+    });
+
     test('throws AppException when asset JSON is invalid', () async {
       final bundle = _FakeAssetBundle({AppAssets.privacyPolicyJson: '[]'});
       final dataSource = LegalLocalDataSourceImpl(bundle);

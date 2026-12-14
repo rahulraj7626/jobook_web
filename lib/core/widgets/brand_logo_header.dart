@@ -10,17 +10,29 @@ import 'package:jobook_web/core/constants/app_spacing.dart';
 import 'package:jobook_web/core/constants/app_strings.dart';
 import 'package:jobook_web/core/constants/app_text_styles.dart';
 import 'package:jobook_web/core/router/app_router.gr.dart';
+import 'package:jobook_web/features/legal/domain/entities/legal_document_type.dart';
 
-/// Top navigation bar displayed on secondary pages (Privacy Policy and Terms).
+/// Top navigation bar displayed on secondary pages
+/// (Why Jobook?, Privacy Policy, and Terms & Conditions).
 class BrandLogoHeader extends StatelessWidget {
-  const BrandLogoHeader({required this.isPrivacyActive, super.key});
+  const BrandLogoHeader({required this.activeDocument, super.key});
 
-  final bool isPrivacyActive;
+  final LegalDocumentType activeDocument;
 
   @override
   Widget build(BuildContext context) {
-    final isCompact =
-        MediaQuery.sizeOf(context).width < AppConstants.mobileBreakpoint;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final isCompact = screenWidth < AppConstants.mobileBreakpoint;
+    final showInlineLinks = screenWidth >= AppConstants.tabletBreakpoint;
+
+    final secondaryLinks = <(String, PageRouteInfo)>[
+      if (activeDocument != LegalDocumentType.whyJobook)
+        (AppStrings.whyJobookTitle, const WhyJobookRoute()),
+      if (activeDocument != LegalDocumentType.privacyPolicy)
+        (AppStrings.privacyPolicyLabel, const PrivacyPolicyRoute()),
+      if (activeDocument != LegalDocumentType.termsAndConditions)
+        (AppStrings.termsAndConditionsLabel, const TermsConditionsRoute()),
+    ];
 
     return Container(
       width: double.infinity,
@@ -83,18 +95,14 @@ class BrandLogoHeader extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              if (!isCompact) ...[
-                _HeaderSwitchLink(
-                  label: isPrivacyActive
-                      ? AppStrings.termsAndConditionsLabel
-                      : AppStrings.privacyPolicyLabel,
-                  onTap: () => context.router.navigate(
-                    isPrivacyActive
-                        ? const TermsConditionsRoute()
-                        : const PrivacyPolicyRoute(),
+              if (showInlineLinks) ...[
+                for (final entry in secondaryLinks) ...[
+                  _HeaderSwitchLink(
+                    label: entry.$1,
+                    onTap: () => context.router.navigate(entry.$2),
                   ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
+                  const SizedBox(width: AppSpacing.xs),
+                ],
               ],
               OutlinedButton.icon(
                 onPressed: () => context.router.navigate(const HomeRoute()),

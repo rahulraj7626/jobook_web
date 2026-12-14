@@ -16,8 +16,9 @@ import 'package:jobook_web/features/legal/presentation/widgets/legal_empty_view.
 import 'package:jobook_web/features/legal/presentation/widgets/legal_error_view.dart';
 import 'package:jobook_web/features/legal/presentation/widgets/legal_loading_view.dart';
 import 'package:jobook_web/features/legal/presentation/widgets/legal_section_card.dart';
+import 'package:jobook_web/features/legal/presentation/widgets/legal_vision_mission_section.dart';
 
-/// Shared page layout for displaying a legal document driven by [LegalBloc].
+/// Shared page layout for displaying a document driven by [LegalBloc].
 class LegalDocumentView extends StatelessWidget {
   const LegalDocumentView({required this.documentType, super.key});
 
@@ -25,12 +26,10 @@ class LegalDocumentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isPrivacy = documentType == LegalDocumentType.privacyPolicy;
-
     return Scaffold(
       body: Column(
         children: [
-          BrandLogoHeader(isPrivacyActive: isPrivacy),
+          BrandLogoHeader(activeDocument: documentType),
           Expanded(
             child: SingleChildScrollView(
               child: ResponsiveContainer(
@@ -69,11 +68,21 @@ class LegalDocumentView extends StatelessWidget {
                                     context.router.navigate(const HomeRoute()),
                               );
                             }
+                            final hasVisionOrMission =
+                                (document.vision?.isNotEmpty ?? false) ||
+                                (document.mission?.isNotEmpty ?? false);
                             return SelectionArea(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   LegalDocumentHeader(document: document),
+                                  if (hasVisionOrMission) ...[
+                                    const SizedBox(height: AppSpacing.lg),
+                                    LegalVisionMissionSection(
+                                      vision: document.vision,
+                                      mission: document.mission,
+                                    ),
+                                  ],
                                   const SizedBox(height: AppSpacing.lg),
                                   for (final section in document.sections) ...[
                                     LegalSectionCard(section: section),

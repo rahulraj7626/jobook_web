@@ -8,6 +8,11 @@ abstract final class AppStrings {
   static const String comingSoonHeadline = 'Something Great Is On Its Way';
   static const String comingSoonSubheadline =
       'Jobook is preparing to connect customers with trusted local service providers. Stay tuned for our upcoming launch.';
+  static const String whyJobookTitle = 'Why Jobook?';
+  static const String ourVisionTitle = 'Our Vision';
+  static const String ourMissionTitle = 'Our Mission';
+  static const String whyJobookSubtitle =
+      'Our vision, mission, and how Jobook empowers skills across India';
   static const String privacyPolicyLabel = 'Privacy Policy';
   static const String termsAndConditionsLabel = 'Terms & Conditions';
   static const String privacyPolicySubtitle =
@@ -15,7 +20,7 @@ abstract final class AppStrings {
   static const String termsAndConditionsSubtitle =
       'Platform rules, eligibility, and usage terms';
 
-  // Legal pages
+  // Legal & info pages
   static const String backToHome = 'Back to Home';
   static const String versionPrefix = 'Version ';
   static const String lastUpdatedPrefix = 'Last updated ';

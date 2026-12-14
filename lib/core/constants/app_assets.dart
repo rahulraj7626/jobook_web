@@ -9,4 +9,5 @@ abstract final class AppAssets {
       'assets/json/jobook_privacy_policy.json';
   static const String termsAndConditionsJson =
       'assets/json/jobook_terms_and_conditions.json';
+  static const String whyJobookJson = 'assets/json/why_jobook.json';
 }

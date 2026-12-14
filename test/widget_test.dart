@@ -19,7 +19,7 @@ void main() {
   });
 
   testWidgets(
-    'renders home page and navigates to /privacy and /terms on desktop',
+    'renders banner-only home page and navigates to /why-jobook, /privacy, and /terms on desktop',
     (tester) async {
       tester.view.physicalSize = const Size(1280, 900);
       tester.view.devicePixelRatio = 1.0;
@@ -28,11 +28,34 @@ void main() {
       await tester.pumpWidget(const JobookApp());
       await tester.pumpAndSettle();
 
+      // Home page shows banner logo only (no app icon)
+      expect(find.bySemanticsLabel(AppStrings.jobookLogoAlt), findsOneWidget);
+      expect(find.bySemanticsLabel(AppStrings.jobookIconAlt), findsNothing);
+
       expect(find.text(AppStrings.comingSoonBadge), findsOneWidget);
       expect(find.text(AppStrings.comingSoonHeadline), findsOneWidget);
+      expect(find.text(AppStrings.whyJobookTitle), findsOneWidget);
       expect(find.text(AppStrings.privacyPolicyLabel), findsOneWidget);
       expect(find.text(AppStrings.termsAndConditionsLabel), findsOneWidget);
       expect(find.text(AppStrings.contactSupport), findsOneWidget);
+
+      // Navigate to Why Jobook
+      await tester.ensureVisible(find.text(AppStrings.whyJobookTitle));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppStrings.whyJobookTitle));
+      await tester.pumpAndSettle();
+
+      final router = getIt<AppRouter>();
+      expect(router.currentPath, RouteConstants.whyJobookPath);
+      expect(find.text('Where Skills Meet Opportunity'), findsOneWidget);
+      expect(find.text(AppStrings.ourVisionTitle), findsOneWidget);
+      expect(find.text(AppStrings.ourMissionTitle), findsOneWidget);
+      expect(find.text('1. Quick and Simple Service'), findsOneWidget);
+
+      // Return to Home
+      await tester.tap(find.text(AppStrings.backToHome));
+      await tester.pumpAndSettle();
+      expect(router.currentPath, RouteConstants.homePath);
 
       // Navigate to Privacy Policy
       await tester.ensureVisible(find.text(AppStrings.privacyPolicyLabel));
@@ -40,7 +63,6 @@ void main() {
       await tester.tap(find.text(AppStrings.privacyPolicyLabel));
       await tester.pumpAndSettle();
 
-      final router = getIt<AppRouter>();
       expect(router.currentPath, RouteConstants.privacyPath);
       expect(find.text('1. Introduction'), findsOneWidget);
       expect(
@@ -62,30 +84,36 @@ void main() {
     },
   );
 
-  testWidgets('renders home page cleanly on mobile viewport without overflow', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(375, 667);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
+  testWidgets(
+    'renders home and Why Jobook cleanly on mobile viewport without overflow',
+    (tester) async {
+      tester.view.physicalSize = const Size(375, 667);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(const JobookApp());
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(const JobookApp());
+      await tester.pumpAndSettle();
 
-    expect(find.text(AppStrings.comingSoonBadge), findsOneWidget);
-    expect(find.text(AppStrings.privacyPolicyLabel), findsOneWidget);
-    expect(find.text(AppStrings.termsAndConditionsLabel), findsOneWidget);
+      expect(find.bySemanticsLabel(AppStrings.jobookLogoAlt), findsOneWidget);
+      expect(find.bySemanticsLabel(AppStrings.jobookIconAlt), findsNothing);
+      expect(find.text(AppStrings.comingSoonBadge), findsOneWidget);
+      expect(find.text(AppStrings.whyJobookTitle), findsOneWidget);
+      expect(find.text(AppStrings.privacyPolicyLabel), findsOneWidget);
+      expect(find.text(AppStrings.termsAndConditionsLabel), findsOneWidget);
 
-    await tester.ensureVisible(find.text(AppStrings.privacyPolicyLabel));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(AppStrings.privacyPolicyLabel));
-    await tester.pumpAndSettle();
-    expect(find.text('1. Introduction'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
+      await tester.ensureVisible(find.text(AppStrings.whyJobookTitle));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppStrings.whyJobookTitle));
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.ourVisionTitle), findsOneWidget);
+      expect(find.text(AppStrings.ourMissionTitle), findsOneWidget);
+      expect(find.text('1. Quick and Simple Service'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets(
-    'supports direct deep linking for /privacy, /terms, and fallback',
+    'supports direct deep linking for /why-jobook, /privacy, /terms, and fallback',
     (tester) async {
       tester.view.physicalSize = const Size(1280, 900);
       tester.view.devicePixelRatio = 1.0;
@@ -95,6 +123,11 @@ void main() {
       await tester.pumpAndSettle();
 
       final router = getIt<AppRouter>();
+
+      await router.navigatePath(RouteConstants.whyJobookLegacyPath);
+      await tester.pumpAndSettle();
+      expect(router.currentPath, RouteConstants.whyJobookPath);
+      expect(find.text(AppStrings.ourVisionTitle), findsOneWidget);
 
       await router.navigatePath(RouteConstants.privacyPath);
       await tester.pumpAndSettle();

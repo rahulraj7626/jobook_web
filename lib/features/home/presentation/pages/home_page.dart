@@ -41,6 +41,9 @@ class HomePage extends StatelessWidget {
                           children: [
                             const SizedBox(height: AppSpacing.lg),
                             HomeHeroCard(
+                              onWhyJobookTap: () => context.router.navigate(
+                                const WhyJobookRoute(),
+                              ),
                               onPrivacyTap: () => context.router.navigate(
                                 const PrivacyPolicyRoute(),
                               ),

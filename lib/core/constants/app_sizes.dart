@@ -1,7 +1,5 @@
 /// Centralized widget dimensions and icon sizes.
 abstract final class AppSizes {
-  static const double brandIconBadge = 88.0;
-  static const double brandIconInner = 64.0;
   static const double headerBrandIcon = 38.0;
   static const double bannerLogoWidthDesktop = 260.0;
   static const double bannerLogoWidthMobile = 200.0;
